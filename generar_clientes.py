@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import random
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -84,6 +85,43 @@ def crear_filas(cantidad: int, semilla: int = 42) -> list[list[object]]:
     return filas
 
 
+def _agregar_hoja_resumen(libro: Workbook, filas: list[list[object]]) -> None:
+    """Añade métricas de las filas generadas al principio del libro."""
+    hoja = libro.create_sheet("Resumen", index=0)
+    hoja.sheet_view.showGridLines = False
+    hoja["A1"] = "Resumen de clientes ficticios"
+    hoja["A1"].font = Font(bold=True, size=14)
+
+    hoja.append([])
+    hoja.append(["Métrica", "Valor"])
+    hoja.append(["Clientes generados", len(filas)])
+    hoja.append(["Compras totales", sum(int(fila[11]) for fila in filas)])
+    hoja.append(["Gasto acumulado (EUR)", sum(float(fila[12]) for fila in filas)])
+    hoja["A3"].font = Font(bold=True)
+    hoja["B3"].font = Font(bold=True)
+    hoja["B6"].number_format = '"€" #,##0.00'
+
+    conteos_estado = Counter(str(fila[10]) for fila in filas)
+    hoja.append([])
+    hoja.append(["Clientes por estado", "Cantidad"])
+    for celda in hoja[8]:
+        celda.font = Font(bold=True)
+    for estado in ESTADOS:
+        hoja.append([estado, conteos_estado[estado]])
+
+    conteos_segmento = Counter(str(fila[9]) for fila in filas)
+    hoja.append([])
+    hoja.append(["Clientes por segmento", "Cantidad"])
+    for celda in hoja[13]:
+        celda.font = Font(bold=True)
+    for segmento in SEGMENTOS:
+        hoja.append([segmento, conteos_segmento[segmento]])
+
+    hoja.column_dimensions["A"].width = 32
+    hoja.column_dimensions["B"].width = 22
+    hoja.freeze_panes = "A3"
+
+
 def generar_excel(destino: Path, cantidad: int = 1000, semilla: int = 42) -> Path:
     """Crea el libro de Excel y devuelve la ruta del archivo generado."""
     filas = crear_filas(cantidad, semilla)
@@ -121,6 +159,8 @@ def generar_excel(destino: Path, cantidad: int = 1000, semilla: int = 42) -> Pat
         showColumnStripes=False,
     )
     hoja.add_table(tabla)
+    _agregar_hoja_resumen(libro, filas)
+    libro.active = libro.sheetnames.index("Resumen")
 
     libro.save(destino)
     return destino
