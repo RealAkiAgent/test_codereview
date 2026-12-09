@@ -40,3 +40,11 @@ La misma semilla produce los mismos datos. El directorio indicado en `--salida` 
 - Compras y gasto acumulado (EUR)
 
 Los emails usan el dominio reservado `example.com`; los teléfonos, direcciones, ciudades y el país son marcadores ficticios. No uses estos datos para contactar personas ni como información real de clientes.
+
+## Pruebas
+
+Ejecuta las pruebas automatizadas con la biblioteca estándar de Python:
+
+```bash
+python -m unittest discover -s tests -v
+```
