@@ -40,3 +40,5 @@ La misma semilla produce los mismos datos. El directorio indicado en `--salida` 
 - Compras y gasto acumulado (EUR)
 
 Los emails usan el dominio reservado `example.com`; los teléfonos, direcciones, ciudades y el país son marcadores ficticios. No uses estos datos para contactar personas ni como información real de clientes.
+
+La ruta indicada con `--salida` debe terminar en `.xlsx` (se acepta también `.XLSX`). Si se usa otra extensión, el generador informa el error en lugar de escribir un archivo con formato distinto al esperado.

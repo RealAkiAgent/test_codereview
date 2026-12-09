@@ -86,6 +86,9 @@ def crear_filas(cantidad: int, semilla: int = 42) -> list[list[object]]:
 
 def generar_excel(destino: Path, cantidad: int = 1000, semilla: int = 42) -> Path:
     """Crea el libro de Excel y devuelve la ruta del archivo generado."""
+    if destino.suffix.lower() != ".xlsx":
+        raise ValueError("La ruta de salida debe tener la extensión .xlsx.")
+
     filas = crear_filas(cantidad, semilla)
     destino.parent.mkdir(parents=True, exist_ok=True)
 
