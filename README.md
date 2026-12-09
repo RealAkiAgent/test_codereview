@@ -40,3 +40,7 @@ La misma semilla produce los mismos datos. El directorio indicado en `--salida` 
 - Compras y gasto acumulado (EUR)
 
 Los emails usan el dominio reservado `example.com`; los teléfonos, direcciones, ciudades y el país son marcadores ficticios. No uses estos datos para contactar personas ni como información real de clientes.
+
+## Hoja de resumen
+
+Cada archivo incluye una hoja `Resumen` con el total de clientes, compras y gasto acumulado, además del desglose por estado y segmento. La hoja `Clientes` conserva todas las filas detalladas.
