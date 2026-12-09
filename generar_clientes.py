@@ -10,6 +10,7 @@ from pathlib import Path
 
 from openpyxl import Workbook
 from openpyxl.styles import Font
+from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.table import Table, TableStyleInfo
 from openpyxl.utils import get_column_letter
 
@@ -121,6 +122,24 @@ def generar_excel(destino: Path, cantidad: int = 1000, semilla: int = 42) -> Pat
         showColumnStripes=False,
     )
     hoja.add_table(tabla)
+
+    for columna, opciones, titulo in (
+        ("J", SEGMENTOS, "Segmento"),
+        ("K", ESTADOS, "Estado"),
+    ):
+        validacion = DataValidation(
+            type="list",
+            formula1=f'"{",".join(opciones)}"',
+            allow_blank=False,
+        )
+        validacion.errorTitle = "Valor no válido"
+        validacion.error = f"Selecciona una opción válida para {titulo.lower()}."
+        validacion.promptTitle = titulo
+        validacion.prompt = "Elige una opción de la lista desplegable."
+        validacion.showErrorMessage = True
+        validacion.showInputMessage = True
+        hoja.add_data_validation(validacion)
+        validacion.add(f"{columna}2:{columna}{cantidad + 1}")
 
     libro.save(destino)
     return destino

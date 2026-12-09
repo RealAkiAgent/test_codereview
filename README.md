@@ -39,4 +39,6 @@ La misma semilla produce los mismos datos. El directorio indicado en `--salida` 
 - Segmento y estado
 - Compras y gasto acumulado (EUR)
 
+Los campos «Segmento» y «Estado» incluyen listas desplegables con los valores permitidos.
+
 Los emails usan el dominio reservado `example.com`; los teléfonos, direcciones, ciudades y el país son marcadores ficticios. No uses estos datos para contactar personas ni como información real de clientes.
